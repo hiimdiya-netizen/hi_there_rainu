@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>21 Hearts For Rainu ❤️</title>
+
+<style>
+
+body {
+    background: pink;
+    text-align: center;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+h1 {
+    color: white;
+}
+
+#game {
+    width: 350px;
+    height: 500px;
+    background: white;
+    margin: auto;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 35px;
+    cursor: pointer;
+    animation: pop 0.3s;
+}
+
+@keyframes pop {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+#question {
+    display: none;
+    font-size: 25px;
+    color: hotpink;
+    padding: 30px;
+}
+
+#final {
+    display: none;
+    font-size: 28px;
+    color: hotpink;
+    padding: 30px;
+}
+
+button {
+    background: hotpink;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<h1> catch some hearts!! ❤️</h1>
+
+<h2>Score: <span id="score">0</span>/21</h2>
+
+<div id="game"></div>
+
+
+<div id="question">
+    yippieeee!!
+    <br><br>
+    you caught 21 hearts!!
+    <br><br>
+    wanna know why it's 21? 👀
+    <br><br>
+    <button onclick="showFinal()">YES 💗</button>
+</div>
+
+
+<div id="final">
+    happy 21 months of us, rainu!!! 💕
+    <br><br>
+    thank you for trying so hard ab us 🫶
+</div>
+
+
+
+<script>
+
+let score = 0;
+
+
+function createHeart(){
+
+    if(score >= 21){
+        return;
+    }
+
+    let heart = document.createElement("div");
+
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+
+    heart.style.left = Math.random()*310 + "px";
+    heart.style.top = Math.random()*450 + "px";
+
+    document.getElementById("game").appendChild(heart);
+
+
+    heart.onclick = function(){
+
+        score++;
+
+        document.getElementById("score").innerHTML = score;
+
+        heart.remove();
+
+
+        if(score == 21){
+
+            document.getElementById("game").style.display="none";
+            document.getElementById("question").style.display="block";
+
+        }
+
+    }
+
+}
+
+
+function showFinal(){
+
+    document.getElementById("question").style.display="none";
+    document.getElementById("final").style.display="block";
+
+}
+
+
+setInterval(createHeart,800);
+
+
+</script>
+
+
+</body>
+</html>
